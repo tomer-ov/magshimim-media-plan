@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>תיכון מגשימים · תוכנית מדיה</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --bg:#140a0b; --bg2:#1d0f11; --panel:#241417; --panel2:#2d191c; --panelup:#341e22;
+  --line:rgba(245,177,0,.16); --line2:rgba(255,255,255,.08);
+  --gold:#f5b100; --gold2:#ffd76a; --red:#d3302a; --deepred:#7a1512;
+  --ink:#f7efe4; --mut:#cbb6a8; --mut2:#9a8377;
+  --tv:#e85149; --tt:#25d6c9; --ig:#e94f86; --yt:#ff5252; --ooh:#4c8ef0;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Rubik',system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(211,48,42,.20), transparent 60%),
+    radial-gradient(900px 500px at 5% 5%, rgba(245,177,0,.10), transparent 55%),
+    linear-gradient(180deg,#180c0d,#0f0708 60%);
+  min-height:100vh;
+}
+a{color:inherit}
+::selection{background:var(--gold);color:#1a0d06}
+
+/* ===== wordmark ===== */
+.wm{
+  font-family:'Rubik';font-weight:900;letter-spacing:-.03em;line-height:.9;
+  background:linear-gradient(180deg,#ffe488 4%,#f5b100 52%,#b9760a 98%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 var(--deepred)) drop-shadow(0 5px 7px rgba(0,0,0,.55));
+  transform:rotate(-2.2deg);display:inline-block;
+}
+
+/* ===== top bar ===== */
+.topbar{
+  position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:20px;
+  padding:12px 26px;background:rgba(18,9,10,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:220px}
+.brand .wm{font-size:30px}
+.brand small{color:var(--mut2);font-size:11px;font-weight:500;letter-spacing:.02em;display:block;margin-top:2px}
+.modewrap{margin-inline:auto;display:flex;gap:6px;background:#1a0f11;border:1px solid var(--line2);padding:5px;border-radius:999px}
+.modebtn{
+  border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:13.5px;color:var(--mut);
+  padding:9px 18px;border-radius:999px;background:transparent;transition:.18s;white-space:nowrap;letter-spacing:.01em;
+}
+.modebtn .n{opacity:.6;font-weight:800;margin-inline-start:6px}
+.modebtn.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241000;box-shadow:0 4px 14px rgba(245,177,0,.32)}
+.tools{display:flex;align-items:center;gap:14px;min-width:220px;justify-content:flex-start}
+.tools .credit{color:var(--mut2);font-size:11.5px;text-align:start;line-height:1.35}
+.tools .credit b{color:var(--mut);font-weight:700}
+.iconbtn{border:1px solid var(--line2);background:#1c1113;color:var(--mut);width:40px;height:40px;border-radius:11px;cursor:pointer;font-size:17px;display:grid;place-items:center;transition:.18s}
+.iconbtn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ===== hero ===== */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .bg{position:absolute;inset:0;background:url('assets/hero.jpg') center 28%/cover no-repeat;filter:saturate(1.05)}
+.hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,7,8,.96) 8%,rgba(15,7,8,.55) 45%,rgba(15,7,8,.35) 70%,rgba(15,7,8,.9))}
+.hero .bg:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,7,8,.55),transparent 30%,rgba(15,7,8,.9))}
+.hero-inner{position:relative;display:flex;gap:34px;align-items:center;max-width:1500px;margin:0 auto;padding:40px 34px 34px}
+.hero-txt{flex:1;min-width:300px}
+.hero .wm{font-size:min(9vw,86px)}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:13px;letter-spacing:.16em;color:var(--gold2);
+  background:rgba(245,177,0,.10);border:1px solid var(--line);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+.subttl{color:var(--mut);font-size:17px;font-weight:500;margin:14px 0 4px}
+.subttl b{color:var(--ink);font-weight:700}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.stat{background:linear-gradient(180deg,rgba(52,30,34,.9),rgba(30,17,19,.9));border:1px solid var(--line2);
+  border-radius:14px;padding:14px 20px;min-width:150px;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;top:0;inset-inline-start:0;width:100%;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.stat .v{font-family:'Secular One';font-size:30px;line-height:1;color:var(--ink);letter-spacing:-.01em}
+.stat .l{color:var(--mut2);font-size:12.5px;font-weight:600;margin-top:7px}
+.stat.accent .v{color:var(--gold2)}
+.poster{width:236px;flex-shrink:0;border-radius:16px;overflow:hidden;border:1px solid rgba(245,177,0,.35);
+  box-shadow:0 24px 60px rgba(0,0,0,.6), 0 0 0 6px rgba(0,0,0,.25);transform:rotate(2deg)}
+.poster img{width:100%;display:block}
+
+/* ===== section frame ===== */
+.wrap{max-width:1500px;margin:0 auto;padding:30px 34px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-h h2{font-family:'Secular One';font-size:26px;font-weight:400;letter-spacing:0}
+.sec-h .en{color:var(--mut2);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.sec-sub{color:var(--mut);font-size:14px;margin-bottom:18px}
+.hint{color:var(--gold2);font-weight:600}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:6px 0 20px;padding:12px 18px;
+  background:var(--panel);border:1px solid var(--line2);border-radius:12px}
+.lg{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut)}
+.lg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.legend .use{margin-inline-start:auto;color:var(--gold2);font-weight:700;font-size:13px}
+
+/* ===== gantt ===== */
+.gantt{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.grow{display:flex;align-items:stretch;border-bottom:1px solid var(--line2)}
+.grow:last-child{border-bottom:0}
+.g-lbl{width:290px;flex-shrink:0;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px;border-inline-start:1px solid var(--line2);position:relative}
+.g-lbl .ch{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px}
+.g-lbl .ch i{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.g-lbl .fm{color:var(--mut2);font-size:12px;font-weight:500}
+.track{flex:1;position:relative;direction:ltr;min-height:56px;
+  background-image:repeating-linear-gradient(to left, transparent, transparent calc(100%/28 - 1px), var(--line2) calc(100%/28 - 1px), var(--line2) calc(100%/28));}
+.metric{width:172px;flex-shrink:0;display:flex;border-inline-end:1px solid var(--line2)}
+.metric .m{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px}
+.metric .m+.m{border-inline-end:1px solid var(--line2)}
+.metric .mv{font-family:'Secular One';font-size:16px;color:var(--ink)}
+.metric .mv.b{color:var(--gold2)}
+.metric .ml{font-size:10px;color:var(--mut2);font-weight:600}
+
+/* header row */
+.ghead .g-lbl{background:transparent}
+.ghead{background:rgba(0,0,0,.22);border-bottom:1px solid var(--line)}
+.ghead .track{min-height:44px}
+.tick{position:absolute;top:0;bottom:0;width:calc(100%/28);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.tick .d{font-size:12px;font-weight:700;color:var(--mut)}
+.tick .w{font-size:9.5px;color:var(--mut2)}
+.tick.we{background:rgba(255,255,255,.035)}
+.tick.we .w{color:var(--red)}
+.ghead .metric .m{font-size:11px;color:var(--mut2);font-weight:700}
+
+/* weekend shading + release line overlay per track */
+.track .we-band{position:absolute;top:0;bottom:0;width:calc(100%/28);background:rgba(255,255,255,.028);pointer-events:none}
+.rel-line{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold2),rgba(245,177,0,.15));pointer-events:none;z-index:3}
+.rel-flag{position:absolute;top:6px;transform:translateX(50%);background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1400;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap;z-index:5;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+
+/* bars */
+.bar{position:absolute;top:9px;bottom:9px;border-radius:9px;display:flex;align-items:center;gap:7px;padding:0 11px;
+  cursor:pointer;overflow:hidden;color:#0e0605;font-weight:700;font-size:12.5px;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 6px 16px rgba(0,0,0,.35);transition:transform .14s, filter .14s;z-index:2}
+.bar:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.bar .tag{background:rgba(0,0,0,.22);color:#fff;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:5px;flex-shrink:0}
+.bar .bt{overflow:hidden;text-overflow:ellipsis}
+.bar.spot{justify-content:center;padding:0 6px;font-size:11px}
+.bar.spot .bt{font-weight:800}
+
+/* group divider */
+.gdiv{display:flex;align-items:center;gap:12px;padding:9px 18px;background:rgba(0,0,0,.28);border-bottom:1px solid var(--line2)}
+.gdiv .t{font-family:'Secular One';font-size:15px;color:var(--gold2);letter-spacing:.02em}
+.gdiv .ln{flex:1;height:1px;background:var(--line2)}
+.gdiv .sum{color:var(--mut);font-size:12.5px;font-weight:600}
+.gdiv .sum b{color:var(--ink)}
+
+/* totals */
+.totbar{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.tot{flex:1;min-width:170px;background:linear-gradient(180deg,var(--panelup),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.tot.grand{border-color:rgba(245,177,0,.5);background:linear-gradient(180deg,rgba(80,48,10,.55),rgba(38,22,10,.6))}
+.tot .v{font-family:'Secular One';font-size:26px;color:var(--ink)}
+.tot.grand .v{color:var(--gold2);font-size:30px}
+.tot .l{color:var(--mut2);font-size:12.5px;font-weight:600;margin-top:5px}
+
+/* ===== OOH cards ===== */
+.ooh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.ooh-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:14px;padding:20px;position:relative;overflow:hidden}
+.ooh-card:before{content:"";position:absolute;top:0;inset-inline-start:0;width:100%;height:3px;background:var(--ooh)}
+.ooh-card h4{font-size:17px;font-weight:800;margin-bottom:4px}
+.ooh-card .geo{color:var(--mut2);font-size:13px;margin-bottom:14px}
+.ooh-card .row{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line2);font-size:14px}
+.ooh-card .row span{color:var(--mut)}
+.ooh-card .row b{font-weight:700}
+.ooh-card .big{font-family:'Secular One';font-size:24px;color:var(--gold2);margin-top:10px}
+.optbadge{margin-inline-start:auto;align-self:center;font-size:12px;font-weight:800;color:#2a1400;background:linear-gradient(180deg,var(--gold2),var(--gold));padding:6px 13px;border-radius:999px;box-shadow:0 3px 12px rgba(245,177,0,.3)}
+.ooh-win{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:12px 18px;margin-bottom:18px}
+.ooh-win .owl{font-weight:800;font-size:13px;color:var(--mut);min-width:76px}
+.owt{flex:1;min-height:42px;border-radius:8px}
+.owt .bar{cursor:default}
+.alt-wrap{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.altcard{flex:1;min-width:250px}
+.ribbon{position:absolute;top:16px;inset-inline-end:16px;font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:999px;background:rgba(76,142,240,.16);color:#bcd4ff;border:1px solid rgba(76,142,240,.45)}
+.or-chip{align-self:center;flex-shrink:0;margin:0 -16px;z-index:3;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1400;font-family:'Secular One';font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+@media (max-width:640px){.or-chip{margin:-16px 0}}
+
+/* ===== modal ===== */
+.ov{position:fixed;inset:0;z-index:120;background:rgba(8,4,5,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px}
+.ov.on{display:flex;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{width:min(720px,96vw);max-height:90vh;overflow:auto;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;box-shadow:0 40px 100px rgba(0,0,0,.7);animation:pop .22s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal .mh{position:relative;padding:24px 26px 20px;overflow:hidden;border-bottom:1px solid var(--line2)}
+.modal .mh:before{content:"";position:absolute;inset:0;opacity:.16;background:var(--acc)}
+.modal .mh .chip{position:relative;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:#0e0605;background:var(--acc);padding:5px 12px;border-radius:999px}
+.modal .mh h3{position:relative;font-family:'Secular One';font-size:27px;margin-top:12px;line-height:1.1}
+.modal .mh .fm{position:relative;color:var(--mut);font-size:14px;margin-top:6px;font-weight:500}
+.mclose{position:absolute;top:16px;inset-inline-start:18px;z-index:3;background:rgba(0,0,0,.35);border:1px solid var(--line2);color:#fff;width:38px;height:38px;border-radius:11px;font-size:18px;cursor:pointer}
+.mclose:hover{background:var(--red)}
+.mb{padding:22px 26px 26px}
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.spec{font-size:12.5px;font-weight:700;color:var(--ink);background:#180e10;border:1px solid var(--line2);padding:6px 12px;border-radius:8px}
+.spec b{color:var(--gold2)}
+.block{margin-bottom:18px}
+.block .bl-h{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;color:var(--gold2);margin-bottom:7px}
+.block .bl-h i{width:22px;height:22px;border-radius:7px;background:rgba(245,177,0,.14);display:grid;place-items:center;font-size:12px;font-style:normal}
+.block p{color:var(--mut);font-size:14.5px;line-height:1.65}
+.block.creative{background:rgba(245,177,0,.06);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.block.creative p{color:var(--ink)}
+.exbox{margin-top:4px}
+.exbtn{width:100%;cursor:pointer;font-family:inherit;font-weight:800;font-size:14px;color:#0e0605;background:linear-gradient(180deg,var(--gold2),var(--gold));border:0;padding:12px 14px;border-radius:11px;box-shadow:0 5px 16px rgba(245,177,0,.28)}
+.exbtn:hover{filter:brightness(1.06)}
+.exbtn.on{border-radius:11px 11px 0 0}
+.exview{max-height:0;overflow:hidden;transition:max-height .38s ease}
+.exview.open{max-height:72vh}
+.exview>*{display:block;max-width:100%;margin:12px auto 0;border-radius:12px;border:1px solid var(--line2)}
+.exview[data-ratio="9:16"] video,.exview[data-ratio="9:16"] img,.exview[data-ratio="3:4"] video,.exview[data-ratio="3:4"] img{max-height:64vh;width:auto}
+.exph{margin-top:4px;text-align:center;color:var(--mut2);font-size:13px;font-weight:600;border:1px dashed var(--line);border-radius:11px;padding:16px;background:rgba(255,255,255,.02)}
+.metahide .metric,.metahide .gdiv .sum,.metahide .stat.money,.metahide .totbar,.metahide .ooh-money,.metahide .ml-b{display:none!important}
+
+.foot{text-align:center;color:var(--mut2);font-size:12.5px;padding:26px;border-top:1px solid var(--line2);margin-top:14px}
+.foot b{color:var(--mut)}
+
+@media (max-width:860px){
+  .poster{display:none}.g-lbl{width:180px}.metric{width:120px}
+  .brand small{display:none}.tools .credit{display:none}
+}
+</style>
+</head>
+<body class="mode-media">
+
+<div class="topbar">
+  <div class="brand">
+    <div><span class="wm">מגשימים</span><small>תוכנית מדיה ורכש · קיץ 2026</small></div>
+  </div>
+  <div class="modewrap" id="modewrap">
+    <button class="modebtn active" data-mode="media"><span class="n">1</span>תוכנית מדיה</button>
+    <button class="modebtn" data-mode="creative"><span class="n">2</span>דרישות קריאטיביות</button>
+  </div>
+  <div class="tools">
+    <div class="credit"><b>Media&nbsp;Pulse</b> × טריפוד הפקות</div>
+    <button class="iconbtn" id="fs" title="מסך מלא">⛶</button>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="bg"></div>
+  <div class="hero-inner">
+    <div class="hero-txt">
+      <span class="kicker"><span class="dot"></span>תוכנית מדיה · השקת סרט קולנוע</span>
+      <div class="wm">תיכון מגשימים</div>
+      <div class="subttl">קמפיין השקה מ־<b>5 ביולי</b> · יציאה לאקרנים <b>23.7</b> · ליווי עד <b>1 באוגוסט</b></div>
+      <div class="stats">
+        <div class="stat money accent"><div class="v">₪222K</div><div class="l">סה״כ תקציב מדיה</div></div>
+        <div class="stat money"><div class="v">16.7M</div><div class="l">צפיות מתוכננות</div></div>
+        <div class="stat"><div class="v">4</div><div class="l">פלטפורמות</div></div>
+      </div>
+    </div>
+    <div class="poster"><img src="assets/poster.jpg" alt="תיכון מגשימים"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="sec-h"><h2>לוח המדיה</h2><span class="en">Media Gantt · Jul 5 – Aug 1</span></div>
+  <div class="sec-sub" id="secsub"></div>
+
+  <div class="legend" id="legend">
+    <span class="lg"><i style="background:var(--tv)"></i>טלוויזיה</span>
+    <span class="lg"><i style="background:var(--tt)"></i>טיקטוק</span>
+    <span class="lg"><i style="background:var(--ig)"></i>אינסטגרם</span>
+    <span class="lg"><i style="background:var(--yt)"></i>יוטיוב</span>
+    <span class="use">↩ לחצו על כל שורת מדיה לפתיחת הדרישות הקריאטיביות</span>
+  </div>
+
+  <div class="gantt" id="gantt"></div>
+
+  <div class="totbar" id="totbar">
+    <div class="tot"><div class="v">₪50,000</div><div class="l">שידור · The Voice</div></div>
+    <div class="tot"><div class="v">₪172,000</div><div class="l">דיגיטל</div></div>
+    <div class="tot"><div class="v">16.7M</div><div class="l">סה״כ צפיות</div></div>
+    <div class="tot grand"><div class="v">₪222,000</div><div class="l">סה״כ תקציב מדיה</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sec-h"><h2>חוצות · שילוט</h2><span class="en">Out of Home</span>
+    <span class="optbadge">אופציונלי · מחוץ לתקציב</span></div>
+  <div class="sec-sub">תוספת אפשרית מעבר לתוכנית המדיה — <b class="hint">בוחרים חלופה אחת מבין שתיים</b> (לא את שתיהן). משך הרצה: <b>10 ימים</b>, בטווח <b>19–28 ביולי</b>. תחנות אוטובוס, מכוונים ומפות בת״א, ר״ג וגבעתיים — קהל צעיר בחופש שנוסע הרבה בתחבורה ציבורית.</div>
+
+  <div class="ooh-win">
+    <div class="owl">חלון הרצה</div>
+    <div class="track owt">
+      <div class="bar" style="right:50%;width:35.71%;background:linear-gradient(180deg,var(--ooh),color-mix(in srgb,var(--ooh) 66%,#000))"><span class="bt">10 ימים · 19–28 ביולי</span></div>
+    </div>
+  </div>
+
+  <div class="alt-wrap">
+    <div class="ooh-card altcard">
+      <span class="ribbon">חלופה א׳</span>
+      <h4>חבילה רחבה</h4><div class="geo">מיקוד גאוגרפי · גוש דן</div>
+      <div class="row"><span>כמות פוסטרים</span><b>240</b></div>
+      <div class="row ooh-money"><span>עלות לפוסטר</span><b>₪830</b></div>
+      <div class="big ooh-money">₪199,200</div>
+    </div>
+    <div class="or-chip">או</div>
+    <div class="ooh-card altcard">
+      <span class="ribbon">חלופה ב׳</span>
+      <h4>חבילה ממוקדת</h4><div class="geo">סביב קניונים ומקומות בילוי של נוער</div>
+      <div class="row"><span>כמות פוסטרים</span><b>100</b></div>
+      <div class="row ooh-money"><span>עלות לפוסטר</span><b>₪920</b></div>
+      <div class="big ooh-money">₪92,000</div>
+    </div>
+  </div>
+
+  <div class="ooh-card" style="--ooh:var(--gold);margin-top:16px">
+    <h4>קריאטיב נדרש · לשתי החלופות</h4><div class="geo">להפקה</div>
+    <div class="row"><span>פורמט</span><b>פוסטר סטטי + פוסטר דיגיטלי</b></div>
+    <div class="row"><span>מסרים</span><b>שם הסרט · בקולנוע</b></div>
+  </div>
+</div>
+
+<div class="foot">הוכן על־ידי <b>Media Pulse</b> עבור <b>טריפוד הפקות</b> · תוכנית מדיה ורכש להשקת «תיכון מגשימים» · קיץ 2026</div>
+
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+
+<script>
+/* ---------- timeline ---------- */
+const WD=['א','ב','ג','ד','ה','ו','ש'];
+const START_DAY=5;              // Jul 5 (Sunday) — מהאקסל
+const SLOTS=28;                 // Jul 5 .. Aug 1
+const RELEASE_IDX=18;           // Jul 23 (Thu) — יציאה לאקרנים
+function label(i){ const day=START_DAY+i; return day<=31?day:(day-31); }
+function wd(i){ return WD[i%7]; }               // i=0 -> Jul5 = 'א'
+function isWE(i){ const w=wd(i); return w==='ו'||w==='ש'; }
+
+/* ---------- data ---------- */
+const ROWS=[
+ {group:'שידור', sum:'₪50,000'},
+ {id:'tv', ch:'טלוויזיה', c:'--tv', title:'רשת 13 · The Voice', fm:'חסות 6 שניות · 16:9 שוכב',
+  spots:[16,18], views:'1.8M', budget:'₪50,000',
+  specs:['פורמט <b>16:9</b> שוכב','<b>6</b> שניות','4 הופעות סה״כ'],
+  what:'חסות בת 6 שניות בשידורי «The Voice» ברשת 13 — הופעה קצרה וממוקדת בתוך התוכן הכי נצפה בפריים־טיים.',
+  why:'חשיפה המונית ואמינה לקהל רחב, בדיוק סביב מועד היציאה. הופעה 4 פעמים סה״כ — פעמיים בכל פרק.',
+  creative:'חסות של 6 שניות עם <b>שם הסרט</b>, סופרלטיב קצר ו“בקולנוע”.<br><b>אופציה נוספת:</b> תשדיר של כ־20 שניות (16:9 שוכב), 2 הופעות סה״כ — עדיף בפרק אחד.'},
+
+ {group:'דיגיטל', sum:'₪172,000'},
+ {id:'ttv', ch:'טיקטוק · Top View', c:'--tt', title:'טיקטוק · Top View', fm:'פרימיום · יום היציאה',
+  spots:[RELEASE_IDX], views:'2.5M', budget:'₪36,000',
+  specs:['פורמט <b>9:16</b> עומד','עד <b>30</b> שניות','נמכר ליום אחד'],
+  what:'מוצר הפרימיום של טיקטוק — הפרסומת הראשונה שהגולש רואה ברגע שהוא פותח את האפליקציה באותו יום. נמכר ליום בודד ומתוזמן ליום היציאה.',
+  why:'מבטיח כיסוי רחב מאוד, מגיע לקהלים צעירים בלי מגבלות הגשה — “פיצוץ” חשיפה ביום ההשקה.',
+  creative:'סרטון <b>9:16</b> עומד באורך עד 30 שניות, עם <b>הוק חזק מאוד ב־3 השניות הראשונות</b>.'},
+
+ {id:'ttb', ch:'טיקטוק · וידאו', c:'--tt', title:'טיקטוק · וידאו “תדמיתי”', fm:'אופטימיזציית צפיות · מודעות',
+  s:12, e:17, tag:'תדמיתי', views:'1.2M', budget:'₪6,000',
+  specs:['פורמט <b>9:16</b> עומד','הרבה ורסיות','אופטימיזציה: צפיות'],
+  what:'סרטונים מקודמים באופטימיזציה על צפיות, במטרה לבנות מודעות לסרט.',
+  why:'עלויות חשיפה זולות שמאפשרות להגיש מגוון רב של קריאטיבים — גם רשמיים וגם כאלה שיוצאים מהעמודים של השחקנים.',
+  creative:'סרטון <b>9:16</b> עומד, צריך <b>הרבה ורסיות</b>: פרומו רגיל, שירים מהסרט, קטעים מהסרט, וסרטונים מעמודי השחקנים עם קוד שיתוף.'},
+
+ {id:'tts', ch:'טיקטוק · וידאו', c:'--tt', title:'טיקטוק · וידאו “מכירתי”', fm:'אופטימיזציית רכישות · כרטיסים',
+  s:16, e:27, tag:'מכירתי', views:'6M', budget:'₪30,000',
+  specs:['פורמט <b>9:16</b> עומד','6 / 10 / 15 / 20 ש׳','אופטימיזציה: רכישות'],
+  what:'סרטונים מקודמים באופטימיזציה על רכישות, במטרה לייצר רכישת כרטיסים מיידית.',
+  why:'מעודד רכישה ישירה ומלווה את הסרט עד סוף הסופ״ש השני. המערכת לומדת בפועל מי הקהלים שרוכשים כרטיסים — ומביאה עוד כאלה.',
+  creative:'סרטון <b>9:16</b> עומד בורסיות קצרות: <b>6 / 10 / 15 / 20 שניות</b>. משתמש גם בסרטונים של הגל התדמיתי.'},
+
+ {id:'igb', ch:'אינסטגרם · וידאו', c:'--ig', title:'אינסטגרם · “תדמיתי”', fm:'אופטימיזציית צפיות · מודעות',
+  s:12, e:17, tag:'תדמיתי', views:'556K', budget:'₪10,000',
+  specs:['<b>9:16</b> ו־<b>3:4</b> עומד','הרבה ורסיות','אופטימיזציה: צפיות'],
+  what:'סרטונים מקודמים באופטימיזציה על צפיות, במטרה לבנות מודעות לסרט.',
+  why:'עלויות חשיפה זולות שמאפשרות להגיש מגוון רב של קריאטיבים — רשמיים וגם מהעמודים של השחקנים.',
+  creative:'סרטון <b>9:16</b> עומד ו־<b>3:4</b> עומד, הרבה ורסיות: פרומו רגיל, שירים וקטעים מהסרט, וסרטונים מעמודי השחקנים עם קוד שיתוף או קולאב.'},
+
+ {id:'igs', ch:'אינסטגרם · וידאו+תמונות', c:'--ig', title:'אינסטגרם · “מכירתי”', fm:'אופטימיזציית רכישות · כרטיסים',
+  segs:[[3,8],[16,27]], tag:'מכירתי', views:'1.67M', budget:'₪30,000',
+  specs:['<b>9:16</b> ו־<b>3:4</b>','וידאו + תמונות','אופטימיזציה: רכישות'],
+  what:'סרטונים, תמונות, סטוריז ואלבומים מקודמים באופטימיזציה על רכישות, לרכישת כרטיסים מיידית.',
+  why:'מעודד רכישה ישירה ומלווה את הסרט עד סוף הסופ״ש השני. המערכת לומדת מי רוכש כרטיסים ומביאה עוד כאלה.',
+  creative:'סרטון <b>9:16</b> ו־<b>3:4</b> בורסיות 6 / 10 / 15 / 20 שניות.<br>בנוסף <b>תמונות סטטיות</b>: פוסטר, תמונות מהסרט, אלבומים, שם הסרט ו“בקולנוע”.'},
+
+ {id:'yt', ch:'יוטיוב · וידאו+שורטס', c:'--yt', title:'יוטיוב · “תדמיתי”', fm:'תחומי עניין · צפיות + באמפרים',
+  segs:[[0,3],[12,27]], tag:'תדמיתי', views:'3M', budget:'₪60,000',
+  specs:['<b>9:16</b> ו־<b>16:9</b>','6 / 15 / 30 ש׳','באמפרים ללא דילוג'],
+  what:'סרטונים המוגשים על בסיס תחומי עניין ביוטיוב רגיל ובשורטס. מתחלק לשניים — סרטונים ארוכים (עד 30 שניות) ובאמפרים של 6 שניות שלא ניתנים לדילוג.',
+  why:'עלויות כיסוי וצפייה נמוכות מאוד באיכות גבוהה יחסית עם סאונד פעיל. הבאמפרים של 6 שניות מאפשרים כיסוי רחב ללא אפשרות דילוג — כמו החסויות בטלוויזיה.',
+  creative:'סרטון <b>9:16</b> עומד ו־<b>16:9</b> שוכב בורסיות 6 / 15 / 30 שניות. שירים וקטעים קצרים מהסרט — רק להוסיף סגיר או כותרת “עכשיו בקולנוע”.'},
+];
+
+/* ---------- render gantt ---------- */
+function overlay(){ // weekend bands + release line for a track
+  let h='';
+  for(let i=0;i<SLOTS;i++){ if(isWE(i)) h+=`<div class="we-band" style="right:${i*100/SLOTS}%"></div>`; }
+  h+=`<div class="rel-line" style="right:${(RELEASE_IDX+0.5)*100/SLOTS}%"></div>`;
+  return h;
+}
+function pos(i,len){ return `right:${i*100/SLOTS}%;width:${len*100/SLOTS}%`; }
+
+const g=document.getElementById('gantt');
+let html='';
+// header
+html+=`<div class="grow ghead"><div class="g-lbl"><div class="ch">מדיה</div><div class="fm">ערוץ · פורמט</div></div><div class="track">`;
+for(let i=0;i<SLOTS;i++){ html+=`<div class="tick ${isWE(i)?'we':''}" style="right:${i*100/SLOTS}%"><span class="d">${label(i)}</span><span class="w">${wd(i)}</span></div>`; }
+html+=`<div class="rel-flag" style="right:${(RELEASE_IDX+0.5)*100/SLOTS}%">▶ יציאה 23.7</div></div>`;
+html+=`<div class="metric"><div class="m ml-b" style="font-size:11px;color:var(--mut2);font-weight:700">צפיות</div><div class="m" style="font-size:11px;color:var(--mut2);font-weight:700">תקציב</div></div></div>`;
+
+ROWS.forEach(r=>{
+  if(r.group){ html+=`<div class="gdiv"><span class="t">${r.group}</span><span class="ln"></span><span class="sum">תקציב הקבוצה: <b>${r.sum}</b></span></div>`; return; }
+  let bars='';
+  if(r.spots){ r.spots.forEach(si=>{ bars+=`<div class="bar spot" style="${pos(si,1)};background:linear-gradient(180deg,var(${r.c}),color-mix(in srgb,var(${r.c}) 70%, #000))" onclick="openM('${r.id}')"><span class="bt">${r.id==='tv'?'חסות':'Top View'}</span></div>`; }); }
+  else if(r.segs){ r.segs.forEach((sg,k)=>{ bars+=`<div class="bar" style="${pos(sg[0],sg[1]-sg[0]+1)};background:linear-gradient(180deg,var(${r.c}),color-mix(in srgb,var(${r.c}) 68%, #000))" onclick="openM('${r.id}')">${k===0?`<span class="tag">${r.tag}</span><span class="bt">${r.ch.split(' · ')[0]}</span>`:`<span class="bt" style="opacity:.92">${r.ch.split(' · ')[0]}</span>`}</div>`; }); }
+  else { bars+=`<div class="bar" style="${pos(r.s,r.e-r.s+1)};background:linear-gradient(180deg,var(${r.c}),color-mix(in srgb,var(${r.c}) 68%, #000))" onclick="openM('${r.id}')"><span class="tag">${r.tag}</span><span class="bt">${r.ch.split(' · ')[0]}</span></div>`; }
+  html+=`<div class="grow" onclick="openM('${r.id}')" style="cursor:pointer">
+    <div class="g-lbl"><div class="ch"><i style="background:var(${r.c})"></i>${r.title}</div><div class="fm">${r.fm}</div></div>
+    <div class="track">${overlay()}${bars}</div>
+    <div class="metric"><div class="m ml-b"><span class="mv">${r.views}</span><span class="ml">צפיות</span></div><div class="m"><span class="mv b">${r.budget}</span><span class="ml">תקציב</span></div></div>
+  </div>`;
+});
+g.innerHTML=html;
+
+/* ---------- modal ---------- */
+const byId=Object.fromEntries(ROWS.filter(r=>r.id).map(r=>[r.id,r]));
+const ov=document.getElementById('ov'), modal=document.getElementById('modal');
+function openM(id){
+  const r=byId[id]; if(!r) return;
+  modal.style.setProperty('--acc',`var(${r.c})`);
+  modal.innerHTML=`
+   <div class="mh" style="--acc:var(${r.c})">
+     <button class="mclose" onclick="closeM()">✕</button>
+     <span class="chip" style="background:var(${r.c})">${r.ch}</span>
+     <h3>${r.title}</h3><div class="fm">${r.fm}</div>
+   </div>
+   <div class="mb">
+     <div class="specs">${r.specs.map(s=>`<span class="spec">${s}</span>`).join('')}</div>
+     <div class="block"><div class="bl-h"><i>?</i>מה זה</div><p>${r.what}</p></div>
+     <div class="block"><div class="bl-h"><i>★</i>למה זה טוב</div><p>${r.why}</p></div>
+     <div class="block creative"><div class="bl-h"><i>✎</i>קריאטיב נדרש</div><p>${r.creative}</p></div>
+     ${r.ex?`<div class="exbox"><button class="exbtn" onclick="toggleEx(this)">▶ ראה דוגמה — איך הפורמט נראה בסרט אחר</button><div class="exview" data-type="${r.ex.type}" data-src="${r.ex.src}" data-ratio="${r.ex.ratio||'9:16'}"></div></div>`:`<div class="exph">🎬 כאן תיכנס דוגמת וידאו של הפורמט מסרט אחר</div>`}
+   </div>`;
+  ov.classList.add('on');
+}
+function closeM(){ ov.classList.remove('on'); const v=modal.querySelector('.exview video'); if(v){ try{v.pause();}catch(e){} } }
+function toggleEx(btn){ const v=btn.nextElementSibling; if(!v.dataset.loaded){ const t=v.dataset.type, s=v.dataset.src; v.innerHTML = t==='video'?`<video src="${s}" controls playsinline preload="metadata"></video>`:`<img src="${s}" alt="דוגמה">`; v.dataset.loaded='1'; } const open=v.classList.toggle('open'); btn.classList.toggle('on',open); if(open) v.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+ov.addEventListener('click',e=>{ if(e.target===ov) closeM(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeM(); });
+
+/* ---------- mode ---------- */
+const secsub=document.getElementById('secsub');
+function setMode(m){
+  document.body.classList.toggle('metahide', m==='creative');
+  document.querySelectorAll('.modebtn').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+  secsub.innerHTML = m==='creative'
+    ? '🎬 <span class="hint">שלב 2 · צוות קריאטיב והפקה</span> — לחצו על כל שורת מדיה כדי לראות את הפורמט, האורכים והדרישות הקריאטיביות. (התקציבים והצפיות מוסתרים)'
+    : '📊 <span class="hint">שלב 1 · אישור תוכנית מדיה</span> — טווח הקמפיין, פריסת הערוצים, הצפיות והתקציבים. לחיצה על מדיה פותחת את פרטי הקריאטיב.';
+}
+document.getElementById('modewrap').addEventListener('click',e=>{ const b=e.target.closest('.modebtn'); if(b) setMode(b.dataset.mode); });
+setMode('media');
+
+/* ---------- fullscreen ---------- */
+document.getElementById('fs').addEventListener('click',()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); else document.exitFullscreen(); });
+</script>
+</body>
+</html>
