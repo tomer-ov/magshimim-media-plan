@@ -211,6 +211,7 @@ a{color:inherit}
 .exlink:hover{background:rgba(245,177,0,.12)}
 .exph{margin-top:4px;text-align:center;color:var(--mut2);font-size:13px;font-weight:600;border:1px dashed var(--line);border-radius:11px;padding:16px;background:rgba(255,255,255,.02)}
 .metahide .metric,.metahide .gdiv .sum,.metahide .stat.money,.metahide .totbar,.metahide .ooh-money,.metahide .ml-b{display:none!important}
+.nobudget .metric{width:120px}
 
 .foot{text-align:center;color:var(--mut2);font-size:12.5px;padding:26px;border-top:1px solid var(--line2);margin-top:14px}
 .foot b{color:var(--mut)}
@@ -390,16 +391,18 @@ function overlay(){ // weekend bands + release line for a track
 }
 function pos(i,len){ return `right:${i*100/SLOTS}%;width:${len*100/SLOTS}%`; }
 
+const HAS_BUDGET=ROWS.some(r=>r.budget);
+if(!HAS_BUDGET) document.body.classList.add('nobudget');
 const g=document.getElementById('gantt');
 let html='';
 // header
 html+=`<div class="grow ghead"><div class="g-lbl"><div class="ch">מדיה</div><div class="fm">ערוץ · פורמט</div></div><div class="track">`;
 for(let i=0;i<SLOTS;i++){ html+=`<div class="tick ${isWE(i)?'we':''}" style="right:${i*100/SLOTS}%"><span class="d">${label(i)}</span><span class="w">${wd(i)}</span></div>`; }
 html+=`<div class="rel-flag" style="right:${(RELEASE_IDX+0.5)*100/SLOTS}%">▶ יציאה 23.7</div></div>`;
-html+=`<div class="metric"><div class="m ml-b" style="font-size:11px;color:var(--mut2);font-weight:700">צפיות</div><div class="m" style="font-size:11px;color:var(--mut2);font-weight:700">תקציב</div></div></div>`;
+html+=`<div class="metric"><div class="m ml-b" style="font-size:11px;color:var(--mut2);font-weight:700">צפיות</div>${HAS_BUDGET?`<div class="m" style="font-size:11px;color:var(--mut2);font-weight:700">תקציב</div>`:''}</div></div>`;
 
 ROWS.forEach(r=>{
-  if(r.group){ html+=`<div class="gdiv"><span class="t">${r.group}</span><span class="ln"></span><span class="sum">תקציב הקבוצה: <b>${r.sum}</b></span></div>`; return; }
+  if(r.group){ html+=`<div class="gdiv"><span class="t">${r.group}</span><span class="ln"></span>${r.sum?`<span class="sum">תקציב הקבוצה: <b>${r.sum}</b></span>`:''}</div>`; return; }
   let bars='';
   if(r.spots){ r.spots.forEach(si=>{ bars+=`<div class="bar spot" style="${pos(si,1)};background:linear-gradient(180deg,var(${r.c}),color-mix(in srgb,var(${r.c}) 70%, #000))" onclick="openM('${r.id}')"><span class="bt">${r.id==='tv'?'חסות':'Top View'}</span></div>`; }); }
   else if(r.segs){ r.segs.forEach((sg,k)=>{ bars+=`<div class="bar" style="${pos(sg[0],sg[1]-sg[0]+1)};background:linear-gradient(180deg,var(${r.c}),color-mix(in srgb,var(${r.c}) 68%, #000))" onclick="openM('${r.id}')">${k===0?`<span class="tag">${r.tag}</span><span class="bt">${r.ch.split(' · ')[0]}</span>`:`<span class="bt" style="opacity:.92">${r.ch.split(' · ')[0]}</span>`}</div>`; }); }
@@ -407,7 +410,7 @@ ROWS.forEach(r=>{
   html+=`<div class="grow" onclick="openM('${r.id}')" style="cursor:pointer">
     <div class="g-lbl"><div class="ch"><i style="background:var(${r.c})"></i>${r.title}</div><div class="fm">${r.fm}</div></div>
     <div class="track">${overlay()}${bars}</div>
-    <div class="metric"><div class="m ml-b"><span class="mv">${r.views}</span><span class="ml">צפיות</span></div><div class="m"><span class="mv b">${r.budget}</span><span class="ml">תקציב</span></div></div>
+    <div class="metric"><div class="m ml-b"><span class="mv">${r.views}</span><span class="ml">צפיות</span></div>${r.budget?`<div class="m"><span class="mv b">${r.budget}</span><span class="ml">תקציב</span></div>`:''}</div>
   </div>`;
 });
 g.innerHTML=html;
