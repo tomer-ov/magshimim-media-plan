@@ -206,6 +206,9 @@ a{color:inherit}
 .exview.open{max-height:72vh}
 .exview>*{display:block;max-width:100%;margin:12px auto 0;border-radius:12px;border:1px solid var(--line2)}
 .exview[data-ratio="9:16"] video,.exview[data-ratio="9:16"] img,.exview[data-ratio="3:4"] video,.exview[data-ratio="3:4"] img{max-height:64vh;width:auto}
+.exview[data-ratio="1:1"] video,.exview[data-ratio="1:1"] img{max-height:54vh;width:auto}
+.exlink{display:block;text-align:center;margin-top:8px;text-decoration:none;font-weight:700;font-size:13px;color:var(--gold2);border:1px solid var(--line);border-radius:11px;padding:11px;background:rgba(245,177,0,.06)}
+.exlink:hover{background:rgba(245,177,0,.12)}
 .exph{margin-top:4px;text-align:center;color:var(--mut2);font-size:13px;font-weight:600;border:1px dashed var(--line);border-radius:11px;padding:16px;background:rgba(255,255,255,.02)}
 .metahide .metric,.metahide .gdiv .sum,.metahide .stat.money,.metahide .totbar,.metahide .ooh-money,.metahide .ml-b{display:none!important}
 
@@ -328,7 +331,7 @@ function isWE(i){ const w=wd(i); return w==='ו'||w==='ש'; }
 const ROWS=[
  {group:'שידור', sum:'₪50,000'},
  {id:'tv', ch:'טלוויזיה', c:'--tv', title:'רשת 13 · The Voice', fm:'חסות 6 שניות · 16:9 שוכב',
-  spots:[16,18], views:'1.8M', budget:'₪50,000',
+  spots:[16,18], views:'1.8M', budget:'₪50,000', ex:{type:'video',src:'assets/examples/sponsor.mp4',ratio:'16:9'},
   specs:['פורמט <b>16:9</b> שוכב','<b>6</b> שניות','4 הופעות סה״כ'],
   what:'חסות בת 6 שניות בשידורי «The Voice» ברשת 13 — הופעה קצרה וממוקדת בתוך התוכן הכי נצפה בפריים־טיים.',
   why:'חשיפה המונית ואמינה לקהל רחב, בדיוק סביב מועד היציאה. הופעה 4 פעמים סה״כ — פעמיים בכל פרק.',
@@ -336,42 +339,42 @@ const ROWS=[
 
  {group:'דיגיטל', sum:'₪172,000'},
  {id:'ttv', ch:'טיקטוק · Top View', c:'--tt', title:'טיקטוק · Top View', fm:'פרימיום · יום היציאה',
-  spots:[RELEASE_IDX], views:'2.5M', budget:'₪36,000',
+  spots:[RELEASE_IDX], views:'2.5M', budget:'₪36,000', ex:{type:'video',src:'assets/examples/vert.mp4',ratio:'9:16'},
   specs:['פורמט <b>9:16</b> עומד','עד <b>30</b> שניות','נמכר ליום אחד'],
   what:'מוצר הפרימיום של טיקטוק — הפרסומת הראשונה שהגולש רואה ברגע שהוא פותח את האפליקציה באותו יום. נמכר ליום בודד ומתוזמן ליום היציאה.',
   why:'מבטיח כיסוי רחב מאוד, מגיע לקהלים צעירים בלי מגבלות הגשה — “פיצוץ” חשיפה ביום ההשקה.',
   creative:'סרטון <b>9:16</b> עומד באורך עד 30 שניות, עם <b>הוק חזק מאוד ב־3 השניות הראשונות</b>.'},
 
  {id:'ttb', ch:'טיקטוק · וידאו', c:'--tt', title:'טיקטוק · וידאו “תדמיתי”', fm:'אופטימיזציית צפיות · מודעות',
-  s:12, e:17, tag:'תדמיתי', views:'1.2M', budget:'₪6,000',
+  s:12, e:17, tag:'תדמיתי', views:'1.2M', budget:'₪6,000', ex:{type:'video',src:'assets/examples/vert.mp4',ratio:'9:16'}, exlink:'https://www.facebook.com/reel/1726169809025443',
   specs:['פורמט <b>9:16</b> עומד','הרבה ורסיות','אופטימיזציה: צפיות'],
   what:'סרטונים מקודמים באופטימיזציה על צפיות, במטרה לבנות מודעות לסרט.',
   why:'עלויות חשיפה זולות שמאפשרות להגיש מגוון רב של קריאטיבים — גם רשמיים וגם כאלה שיוצאים מהעמודים של השחקנים.',
   creative:'סרטון <b>9:16</b> עומד, צריך <b>הרבה ורסיות</b>: פרומו רגיל, שירים מהסרט, קטעים מהסרט, וסרטונים מעמודי השחקנים עם קוד שיתוף.'},
 
  {id:'tts', ch:'טיקטוק · וידאו', c:'--tt', title:'טיקטוק · וידאו “מכירתי”', fm:'אופטימיזציית רכישות · כרטיסים',
-  s:16, e:27, tag:'מכירתי', views:'6M', budget:'₪30,000',
+  s:16, e:27, tag:'מכירתי', views:'6M', budget:'₪30,000', ex:{type:'video',src:'assets/examples/reviews.mp4',ratio:'1:1'},
   specs:['פורמט <b>9:16</b> עומד','6 / 10 / 15 / 20 ש׳','אופטימיזציה: רכישות'],
   what:'סרטונים מקודמים באופטימיזציה על רכישות, במטרה לייצר רכישת כרטיסים מיידית.',
   why:'מעודד רכישה ישירה ומלווה את הסרט עד סוף הסופ״ש השני. המערכת לומדת בפועל מי הקהלים שרוכשים כרטיסים — ומביאה עוד כאלה.',
   creative:'סרטון <b>9:16</b> עומד בורסיות קצרות: <b>6 / 10 / 15 / 20 שניות</b>. משתמש גם בסרטונים של הגל התדמיתי.'},
 
  {id:'igb', ch:'אינסטגרם · וידאו', c:'--ig', title:'אינסטגרם · “תדמיתי”', fm:'אופטימיזציית צפיות · מודעות',
-  s:12, e:17, tag:'תדמיתי', views:'556K', budget:'₪10,000',
+  s:12, e:17, tag:'תדמיתי', views:'556K', budget:'₪10,000', ex:{type:'video',src:'assets/examples/vert.mp4',ratio:'9:16'}, exlink:'https://www.facebook.com/reel/1022329957198498',
   specs:['<b>9:16</b> ו־<b>3:4</b> עומד','הרבה ורסיות','אופטימיזציה: צפיות'],
   what:'סרטונים מקודמים באופטימיזציה על צפיות, במטרה לבנות מודעות לסרט.',
   why:'עלויות חשיפה זולות שמאפשרות להגיש מגוון רב של קריאטיבים — רשמיים וגם מהעמודים של השחקנים.',
   creative:'סרטון <b>9:16</b> עומד ו־<b>3:4</b> עומד, הרבה ורסיות: פרומו רגיל, שירים וקטעים מהסרט, וסרטונים מעמודי השחקנים עם קוד שיתוף או קולאב.'},
 
  {id:'igs', ch:'אינסטגרם · וידאו+תמונות', c:'--ig', title:'אינסטגרם · “מכירתי”', fm:'אופטימיזציית רכישות · כרטיסים',
-  segs:[[3,8],[16,27]], tag:'מכירתי', views:'1.67M', budget:'₪30,000',
+  segs:[[3,8],[16,27]], tag:'מכירתי', views:'1.67M', budget:'₪30,000', ex:{type:'video',src:'assets/examples/reviews.mp4',ratio:'1:1'},
   specs:['<b>9:16</b> ו־<b>3:4</b>','וידאו + תמונות','אופטימיזציה: רכישות'],
   what:'סרטונים, תמונות, סטוריז ואלבומים מקודמים באופטימיזציה על רכישות, לרכישת כרטיסים מיידית.',
   why:'מעודד רכישה ישירה ומלווה את הסרט עד סוף הסופ״ש השני. המערכת לומדת מי רוכש כרטיסים ומביאה עוד כאלה.',
   creative:'סרטון <b>9:16</b> ו־<b>3:4</b> בורסיות 6 / 10 / 15 / 20 שניות.<br>בנוסף <b>תמונות סטטיות</b>: פוסטר, תמונות מהסרט, אלבומים, שם הסרט ו“בקולנוע”.'},
 
  {id:'yt', ch:'יוטיוב · וידאו+שורטס', c:'--yt', title:'יוטיוב · “תדמיתי”', fm:'תחומי עניין · צפיות + באמפרים',
-  segs:[[0,3],[12,27]], tag:'תדמיתי', views:'3M', budget:'₪60,000',
+  segs:[[0,3],[12,27]], tag:'תדמיתי', views:'3M', budget:'₪60,000', ex:{type:'video',src:'assets/examples/wide.mp4',ratio:'16:9'},
   specs:['<b>9:16</b> ו־<b>16:9</b>','6 / 15 / 30 ש׳','באמפרים ללא דילוג'],
   what:'סרטונים המוגשים על בסיס תחומי עניין ביוטיוב רגיל ובשורטס. מתחלק לשניים — סרטונים ארוכים (עד 30 שניות) ובאמפרים של 6 שניות שלא ניתנים לדילוג.',
   why:'עלויות כיסוי וצפייה נמוכות מאוד באיכות גבוהה יחסית עם סאונד פעיל. הבאמפרים של 6 שניות מאפשרים כיסוי רחב ללא אפשרות דילוג — כמו החסויות בטלוויזיה.',
@@ -427,6 +430,7 @@ function openM(id){
      <div class="block"><div class="bl-h"><i>★</i>למה זה טוב</div><p>${r.why}</p></div>
      <div class="block creative"><div class="bl-h"><i>✎</i>קריאטיב נדרש</div><p>${r.creative}</p></div>
      ${r.ex?`<div class="exbox"><button class="exbtn" onclick="toggleEx(this)">▶ ראה דוגמה — איך הפורמט נראה בסרט אחר</button><div class="exview" data-type="${r.ex.type}" data-src="${r.ex.src}" data-ratio="${r.ex.ratio||'9:16'}"></div></div>`:`<div class="exph">🎬 כאן תיכנס דוגמת וידאו של הפורמט מסרט אחר</div>`}
+     ${r.exlink?`<a class="exlink" href="${r.exlink}" target="_blank" rel="noopener">▶ דוגמת ריל אורגני מהעמודים (פייסבוק) ↗</a>`:''}
    </div>`;
   ov.classList.add('on');
 }
